@@ -11,7 +11,7 @@
     "build": "nest build",
     "start": "nest start",
     "lint": "eslint \"{src,test}/**/*.ts\" --no-fix",
-    "test": "jest",
+    "test": "jest --coverage",
     "format": "prettier --write \"src/**/*.ts\" \"test/**/*.ts\" \"**/*.md\"",
     "format:check": "prettier --check \"src/**/*.ts\" \"test/**/*.ts\" \"**/*.md\"",
     "typeorm": "typeorm-ts-node-commonjs -d src/data-source.ts"

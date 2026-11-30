@@ -1,0 +1,96 @@
+# Coverage exemptions for the Jest coverage gate (see jest.config.js and CONTRIBUTING.md).
+#
+# Every TypeScript file under src must reach 100 % lines, branches, functions, and statements in `npm test`.
+# A file listed here is still collected and reported, but it is not held to the threshold.
+#
+# Format: one file per line, "<path relative to the repository root> <reason>".
+# The reason says why the file is not covered: "bootstrap", "covered by e2e", or the uncovered lines.
+# Lines starting with # are comments. An unknown path, a duplicate, or a missing reason fails the test run.
+#
+# This list only shrinks. A new file under src is not added here; it ships with tests that cover it fully.
+# Initial list: every file without a dedicated spec, plus services whose specs were not yet measured at 100 %.
+
+# Bootstrap and wiring
+src/main.ts bootstrap
+src/app.module.ts Nest module wiring, no dedicated spec
+src/data-source.ts TypeORM CLI data source, no dedicated spec
+src/addresses/addresses.module.ts Nest module wiring, no dedicated spec
+src/auth/auth.module.ts Nest module wiring, no dedicated spec
+src/bitcoin/bitcoin.module.ts Nest module wiring, no dedicated spec
+src/config/config.module.ts Nest module wiring, no dedicated spec
+src/diagnostics/diagnostics.module.ts Nest module wiring, no dedicated spec
+src/ens/ens.module.ts Nest module wiring, no dedicated spec
+src/health/health.module.ts Nest module wiring, no dedicated spec
+src/lnurl/lnurl.module.ts Nest module wiring, no dedicated spec
+src/outbound/outbound.module.ts Nest module wiring, no dedicated spec
+src/passkey/passkey.module.ts Nest module wiring, no dedicated spec
+src/prices/prices.module.ts Nest module wiring, no dedicated spec
+src/proxy/proxy.module.ts Nest module wiring, no dedicated spec
+src/wallet/wallet.module.ts Nest module wiring, no dedicated spec
+
+# Database
+src/migrations/1740000000000-WalletSchema.ts database migration, run by TypeORM, no dedicated spec
+src/migrations/1795824000000-BitcoinPreparedPayment.ts database migration, run by TypeORM, no dedicated spec
+src/entities/index.ts TypeORM entity barrel, no dedicated spec
+src/entities/bitcoin-prepared-payment.entity.ts TypeORM entity, no dedicated spec
+src/entities/passkey-address.entity.ts TypeORM entity, no dedicated spec
+src/entities/passkey-challenge.entity.ts TypeORM entity, no dedicated spec
+src/entities/passkey-credential.entity.ts TypeORM entity, no dedicated spec
+src/entities/passkey-diagnostic.entity.ts TypeORM entity, no dedicated spec
+src/entities/wallet-account.entity.ts TypeORM entity, no dedicated spec
+
+# Controllers
+src/addresses/addresses.controller.ts no dedicated spec, partly covered by test/addresses-family-guard.spec.ts
+src/bitcoin/bitcoin.controller.ts no dedicated spec, partly covered by test/bitcoin-http-errors.spec.ts
+src/config/wallet-config.controller.ts no dedicated spec
+src/diagnostics/diagnostics.controller.ts no dedicated spec
+src/ens/ens.controller.ts no dedicated spec
+src/health/health.controller.ts no dedicated spec
+src/lnurl/lnurl.controller.ts no dedicated spec
+src/passkey/passkey.controller.ts no dedicated spec
+src/prices/prices.controller.ts no dedicated spec
+src/proxy/proxy.controller.ts no dedicated spec
+src/wallet/wallet.controller.ts no dedicated spec
+
+# DTOs and decorators
+src/addresses/addresses.dto.ts no dedicated spec
+src/bitcoin/bitcoin-account.dto.ts no dedicated spec
+src/bitcoin/bitcoin-fees.dto.ts no dedicated spec
+src/bitcoin/bitcoin-prepare.dto.ts no dedicated spec
+src/bitcoin/bitcoin-submit.dto.ts no dedicated spec
+src/common/is-absent-or.decorator.ts no dedicated spec
+
+# Services and helpers without a dedicated spec
+src/addresses/addresses.service.ts no dedicated spec, partly covered by test/wallet-families.spec.ts
+src/auth/optional-session.guard.ts no dedicated spec
+src/auth/session-account.service.ts no dedicated spec
+src/auth/session.guard.ts no dedicated spec
+src/bitcoin/account-view.ts no dedicated spec
+src/bitcoin/bitcoin-limits.ts no dedicated spec
+src/bitcoin/bitcoin-payment.store.ts no dedicated spec
+src/bitcoin/raw-transaction.ts no dedicated spec, partly covered by test/bitcoin-psbt.spec.ts
+src/common/wallet-error.ts no dedicated spec
+src/config/environments/dev.ts environment constants, no dedicated spec
+src/config/environments/environment-config.ts environment types, no dedicated spec
+src/config/environments/index.ts environment selection, no dedicated spec
+src/config/environments/loc.ts environment constants, no dedicated spec
+src/config/environments/prd.ts environment constants, no dedicated spec
+src/config/environments/stg.ts environment constants, no dedicated spec
+src/outbound/http-transport.ts no dedicated spec
+src/outbound/host-resolver.ts no dedicated spec
+src/outbound/safe-fetch.service.ts no dedicated spec, partly covered by test/prices-and-lnurl.spec.ts
+src/outbound/system-host-resolver.ts no dedicated spec
+src/passkey/passkey-configured.guard.ts no dedicated spec, partly covered by test/relying-party.spec.ts
+src/passkey/webauthn.verifier.ts no dedicated spec, partly covered by test/passkey-guards.spec.ts
+src/proxy/proxy-config.ts no dedicated spec, partly covered by test/proxy-guards.spec.ts
+src/wallet/wallet-data.service.ts no dedicated spec, partly covered by test/wallet-families.spec.ts
+
+# Services with a spec that is not yet measured at 100 %
+src/bitcoin/bitcoin.service.ts spec test/bitcoin-service.spec.ts not yet measured at 100 %
+src/config/relying-party.service.ts spec test/relying-party.spec.ts not yet measured at 100 %
+src/diagnostics/diagnostics.service.ts spec test/diagnostics-quota.spec.ts not yet measured at 100 %
+src/ens/ens.service.ts spec test/ens-reverse.spec.ts not yet measured at 100 %
+src/lnurl/lnurl.service.ts spec test/prices-and-lnurl.spec.ts not yet measured at 100 %
+src/passkey/passkey.service.ts specs test/passkey-challenge.spec.ts and test/passkey-guards.spec.ts not yet measured at 100 %
+src/prices/prices.service.ts spec test/prices-and-lnurl.spec.ts not yet measured at 100 %
+src/proxy/proxy.service.ts spec test/proxy-guards.spec.ts not yet measured at 100 %

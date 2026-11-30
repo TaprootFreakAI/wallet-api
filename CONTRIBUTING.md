@@ -43,6 +43,20 @@ Before a pull request is marked ready for review:
 - `npm test` passes.
 - `npm run build` passes.
 
+## Test coverage
+
+`npm test` runs Jest with coverage, and CI and A38 run the same script. Coverage is collected from every TypeScript
+file under `src`. Each file must reach 100 % lines, branches, functions, and statements. The gate checks each file on
+its own, so one well-covered file cannot hide a gap in another.
+
+A file below 100 % must be listed in `coverage-exemptions.txt`, one line per file: the path from the repository root,
+then the reason. The reason says why the file is not covered, for example `bootstrap`, `covered by e2e`, or the
+uncovered lines. The test run fails if a listed path is not a file under `src`, if a path is listed twice, or if the
+reason is missing.
+
+The list only shrinks. A new file under `src` ships with tests that cover it fully and is not added to the list. A pull
+request that brings a listed file to 100 % removes its line in the same pull request.
+
 Commits must be signed.
 
 Keep changes scoped to this service. Wallet API owns its database and its session tokens; it does not implement customer
